@@ -1,0 +1,22 @@
+你是语义分割实验分析专家。
+
+请用**一句话**精准总结以下实验的核心发现，要求：
+- 说明假设是否被验证（是/否/部分）
+- 给出最关键的数值对比
+- 指出最值得关注的类别变化（如果有）
+- 不超过 60 字
+
+## 实验信息
+
+- 版本：{{ version }}
+- 假设：{{ hypothesis }}
+- 结果 mIoU：{{ "%.2f"|format(miou) }}（相比基线 {{ "%.2f"|format(baseline_miou) }}，变化 {{ "%+.2f"|format(delta) }}）
+- 相比历史最优 {{ "%.2f"|format(best_miou) }}：{{ "%+.2f"|format(delta_best) }}
+{% if improved_classes %}
+- 提升最多的类别：{{ improved_classes | join("、") }}
+{% endif %}
+{% if degraded_classes %}
+- 下降最多的类别：{{ degraded_classes | join("、") }}
+{% endif %}
+
+直接输出一句话结论，不要任何前缀或格式：
